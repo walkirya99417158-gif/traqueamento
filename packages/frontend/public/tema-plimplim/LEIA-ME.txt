@@ -1,9 +1,13 @@
 TEMA PLIM PLIM · MAGIC ROSE GOLD — IMAGENS DOS PERSONAGENS
 =========================================================
 
-Coloque aqui as imagens AUTORIZADAS dos personagens (PNG ou WebP, fundo
-transparente, quadradas, de preferência 256x256 px). Enquanto um arquivo
-não existir, o painel mostra um marcador dourado com o nome do personagem.
+Hoje o painel usa ILUSTRAÇÕES PRÓPRIAS do tema (saco de dinheiro, megafone,
+cofrinho, presentes, gráfico, etiqueta) — não precisa de nenhum arquivo aqui.
+
+Para trocar por imagens suas (AUTORIZADAS; PNG ou WebP, fundo transparente,
+quadradas, de preferência 256x256 px): coloque os arquivos abaixo nesta pasta
+e mude USE_IMAGE_FILES para true em src/theme/plimplim/config.ts. Indicador
+sem arquivo continua com a ilustração.
 
 Imagem padrão de cada personagem (obrigatória para sair do marcador):
 

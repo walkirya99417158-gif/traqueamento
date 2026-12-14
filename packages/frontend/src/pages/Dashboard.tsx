@@ -37,7 +37,7 @@ import { useWorkspaceContext } from '@/contexts/WorkspaceContext';
 import { cn } from '@/lib/utils';
 import { startOfDay, endOfDay, subDays, startOfMonth, endOfMonth, subMonths, parseISO } from 'date-fns';
 import { ThemedMetricCard } from '@/theme/plimplim/ThemedMetricCard';
-import { Mascot } from '@/theme/plimplim/Mascot';
+import { Illustration } from '@/theme/plimplim/Illustration';
 import { useCelebrations } from '@/theme/plimplim/useCelebrations';
 import { useThemePrefs } from '@/theme/plimplim/preferences';
 
@@ -320,7 +320,10 @@ export default function Dashboard() {
         {/* Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <Mascot character="plimplim" mood="feliz" size="sm" animate={motion ? (cheering ? 'mascot-cheer' : 'mascot-float') : undefined} />
+            <Illustration
+              character="coroa"
+              className={cn('h-12 w-12 shrink-0 drop-shadow-md', motion && (cheering ? 'mascot-cheer' : 'mascot-float'))}
+            />
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl font-semibold text-foreground">

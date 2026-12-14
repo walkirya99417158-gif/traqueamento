@@ -12,6 +12,13 @@ export const APP_NAME = 'Dash Walkíria';
 /** Pasta pública das imagens do tema. */
 export const MASCOT_DIR = '/tema-plimplim';
 
+/**
+ * Procurar imagens em MASCOT_DIR antes de usar as ilustrações próprias?
+ * Deixe false enquanto a pasta não tiver imagens (evita pedidos à toa);
+ * mude para true quando colocar os arquivos.
+ */
+export const USE_IMAGE_FILES = false;
+
 export type MascotKey = 'plimplim' | 'acuarella' | 'nesho' | 'bam' | 'hoggie' | 'meili';
 
 /** Humor do personagem; cada um pode ter um arquivo próprio (ex.: nesho-feliz.webp). */

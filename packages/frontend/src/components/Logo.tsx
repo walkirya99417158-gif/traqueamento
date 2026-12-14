@@ -1,7 +1,6 @@
-import { Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { APP_NAME as THEME_APP_NAME } from '@/theme/plimplim/config';
-import { Mascot } from '@/theme/plimplim/Mascot';
+import { Illustration } from '@/theme/plimplim/Illustration';
 
 export const APP_NAME = THEME_APP_NAME;
 
@@ -25,16 +24,11 @@ export function Logo({ size = 'md', showText = true, className }: LogoProps) {
     <div className={cn('flex items-center gap-2', className)}>
       <div
         className={cn(
-          'flex shrink-0 items-center justify-center overflow-hidden bg-gold-gradient text-[hsl(338_38%_22%)] shadow-sm ring-1 ring-[hsl(var(--gold)/0.6)]',
+          'flex shrink-0 items-center justify-center overflow-hidden bg-[hsl(var(--rose-intense))] shadow-sm ring-1 ring-[hsl(var(--gold)/0.7)]',
           s.box,
         )}
       >
-        <Mascot
-          character="plimplim"
-          size="xs"
-          className={s.box}
-          fallback={<Sparkles className={s.icon} />}
-        />
+        <Illustration character="coroa" className={s.icon} />
       </div>
       {showText && (
         <span className={cn('font-semibold tracking-tight text-foreground', s.text)}>
