@@ -345,7 +345,7 @@ export default function Dashboard() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-xl font-semibold text-foreground">Bem vindo, {user?.name?.split(' ')[0] || 'Usuário'}</h1>
+              <h1 className="text-xl font-semibold text-foreground">Bem vindo, {user?.name?.trim() || 'Usuário'}</h1>
               {!hasData && !loading && (
                 <Badge variant="outline" className="text-muted-foreground border-foreground/10 text-xs">
                   <Database className="mr-1 h-3 w-3" />
