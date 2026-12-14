@@ -10,6 +10,7 @@ import { useImpersonation } from '@/contexts/ImpersonationContext';
 import { ExpiredAccessModal } from '@/components/ExpiredAccessModal';
 import { WorkspaceSync } from '@/components/WorkspaceSync';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { useThemePrefs } from '@/theme/plimplim/preferences';
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -20,9 +21,10 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const { user } = useAuth();
   const { isImpersonating, target, stopImpersonation } = useImpersonation();
+  const { motion } = useThemePrefs();
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={cn('min-h-screen theme-bg', !motion && 'theme-no-motion')}>
       <WorkspaceSync />
       <ExpiredAccessModal />
 

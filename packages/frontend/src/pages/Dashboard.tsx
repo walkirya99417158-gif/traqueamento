@@ -1,4 +1,4 @@
-import { useState, useEffect, memo } from 'react';
+import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { NoWorkspaceState } from '@/components/NoWorkspaceState';
 import { WorkspaceSwitcher } from '@/components/WorkspaceSwitcher';
@@ -9,12 +9,11 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   DollarSign,
-  Target,
-  BarChart3,
   Database,
-  ShoppingCart,
   Eye,
-  EyeOff
+  EyeOff,
+  Bell,
+  AlertTriangle,
 } from 'lucide-react';
 import {
   LineChart,
@@ -37,52 +36,13 @@ import { ProductFilter } from '@/components/ProductFilter';
 import { useWorkspaceContext } from '@/contexts/WorkspaceContext';
 import { cn } from '@/lib/utils';
 import { startOfDay, endOfDay, subDays, startOfMonth, endOfMonth, subMonths, parseISO } from 'date-fns';
-
-interface MetricCardProps {
-  title: string;
-  value: string;
-  icon: React.ReactNode;
-  prefix?: string;
-  suffix?: string;
-  loading?: boolean;
-  valueColor?: string;
-  subtitle?: React.ReactNode;
-  blurValue?: boolean;
-}
+import { ThemedMetricCard } from '@/theme/plimplim/ThemedMetricCard';
+import { Mascot } from '@/theme/plimplim/Mascot';
+import { useCelebrations } from '@/theme/plimplim/useCelebrations';
+import { useThemePrefs } from '@/theme/plimplim/preferences';
 
 const BLUR_VALUE_CLASS = 'blur-md select-none transition-[filter] duration-200 ease-out';
 const VALUE_TRANSITION_CLASS = 'transition-[filter] duration-200 ease-out';
-
-const MetricCard = memo(function MetricCard({ title, value, icon, prefix, suffix, loading, valueColor, subtitle, blurValue }: MetricCardProps) {
-  const blurClass = blurValue ? BLUR_VALUE_CLASS : VALUE_TRANSITION_CLASS;
-  return (
-    <Card>
-      <CardContent className="p-4 pb-3">
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{title}</p>
-            <div className="text-muted-foreground/60">
-              {icon}
-            </div>
-          </div>
-          {loading ? (
-            <Skeleton className="h-9 w-28 bg-foreground/5" />
-          ) : (
-            <p
-              className={cn('metric-number text-foreground', blurClass)}
-              style={valueColor ? { color: valueColor } : undefined}
-            >
-              {prefix}{value}{suffix}
-            </p>
-          )}
-          {!loading && subtitle && (
-            <p className={cn('text-xs text-muted-foreground/85 leading-snug pt-0.5', blurClass)}>{subtitle}</p>
-          )}
-        </div>
-      </CardContent>
-    </Card>
-  );
-});
 
 // Revenue Progress Bar — prominent, thicker, total revenue based
 const MILESTONES = [
@@ -132,7 +92,7 @@ function RevenueProgressBar({ value, loading, blurValues }: { value: number; loa
     <div
       className="hidden lg:flex items-center gap-3 rounded-full px-4 py-2 border border-accent-readable/15"
       style={{
-        background: 'linear-gradient(135deg, rgba(62,143,216,0.06) 0%, rgba(62,143,216,0.02) 50%, rgba(0,0,0,0.3) 100%)',
+        background: 'linear-gradient(135deg, hsl(var(--gold-soft) / 0.55) 0%, hsl(var(--card) / 0.7) 60%, hsl(var(--rose-baby) / 0.5) 100%)',
         backdropFilter: 'blur(16px)',
       }}
     >
@@ -333,6 +293,22 @@ export default function Dashboard() {
     return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   };
 
+  // Tema Plim Plim — só aparência: lê os valores já calculados, não muda nenhum.
+  const { prefs: themePrefs, motion } = useThemePrefs();
+  const { newSales, clearNewSales, cheering } = useCelebrations({
+    workspaceId: activeWorkspaceId,
+    recentSales,
+    lifetimeRevenue,
+    loading,
+  });
+  const blurClass = isPrivacyHidden ? BLUR_VALUE_CLASS : VALUE_TRANSITION_CLASS;
+  const totalAdSpend = metrics.adSpend + metrics.adSpendTax;
+  const adsHigh =
+    themePrefs.adsAlertPct > 0 &&
+    totalAdSpend > 0 &&
+    (metrics.grossRevenue === 0 || (totalAdSpend / metrics.grossRevenue) * 100 > themePrefs.adsAlertPct);
+  const firstName = user?.name?.trim().split(/\s+/)[0] || '';
+
   return (
     <DashboardLayout>
       <div className="space-y-6 animate-painel-in">
@@ -343,17 +319,36 @@ export default function Dashboard() {
 
         {/* Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="flex items-center gap-3">
-              <h1 className="text-xl font-semibold text-foreground">Bem vindo, {user?.name?.trim() || 'Usuário'}</h1>
-              {!hasData && !loading && (
-                <Badge variant="outline" className="text-muted-foreground border-foreground/10 text-xs">
-                  <Database className="mr-1 h-3 w-3" />
-                  Sem dados
-                </Badge>
-              )}
+          <div className="flex items-center gap-3">
+            <Mascot character="plimplim" mood="feliz" size="sm" animate={motion ? (cheering ? 'mascot-cheer' : 'mascot-float') : undefined} />
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-xl font-semibold text-foreground">
+                  Bem-vinda{firstName ? `, ${firstName}` : ''}!
+                </h1>
+                <button
+                  type="button"
+                  onClick={clearNewSales}
+                  className="relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-[hsl(var(--gold)/0.5)] text-gold transition-colors hover:bg-[hsl(var(--gold-soft)/0.4)]"
+                  aria-label={newSales > 0 ? `${newSales} novas vendas — marcar como vistas` : 'Sem novas vendas'}
+                  title={newSales > 0 ? `${newSales} novas vendas desde que você abriu o painel` : 'Sem novas vendas'}
+                >
+                  <Bell className="h-4 w-4" />
+                  {newSales > 0 && (
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                      {newSales}
+                    </span>
+                  )}
+                </button>
+                {!hasData && !loading && (
+                  <Badge variant="outline" className="text-muted-foreground border-foreground/10 text-xs">
+                    <Database className="mr-1 h-3 w-3" />
+                    Sem dados
+                  </Badge>
+                )}
+              </div>
+              <p className="text-sm text-muted-foreground mt-1">Que hoje seja um dia de grandes conquistas!</p>
             </div>
-            <p className="text-sm text-muted-foreground/80 mt-1">Visão geral das suas campanhas</p>
           </div>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {/* Revenue Progress Bar — total revenue based */}
@@ -396,59 +391,83 @@ export default function Dashboard() {
           <div className="space-y-4">
             {/* Metrics Grid — 3x2 */}
             <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-              <MetricCard
+              <ThemedMetricCard
                 title="Faturamento Bruto"
                 value={formatCurrency(metrics.grossRevenue)}
                 prefix="R$ "
-                icon={<DollarSign className="h-4 w-4" />}
                 loading={loading}
-                blurValue={isPrivacyHidden}
+                blurClass={blurClass}
+                character="plimplim"
+                mood={metrics.grossRevenue > 0 ? 'feliz' : 'normal'}
+                motion={motion}
+                cheering={cheering}
               />
-              <MetricCard
+              <ThemedMetricCard
                 title="Gasto com Ads"
-                value={formatCurrency(metrics.adSpend + metrics.adSpendTax)}
+                value={formatCurrency(totalAdSpend)}
                 prefix="R$ "
-                icon={<BarChart3 className="h-4 w-4" />}
                 loading={loading}
-                blurValue={isPrivacyHidden}
+                blurClass={blurClass}
+                character="acuarella"
+                mood={adsHigh ? 'preocupada' : 'normal'}
+                motion={motion}
                 subtitle={
                   metrics.adSpendTaxPercentage > 0
                     ? `Ads R$ ${formatCurrency(metrics.adSpend)} · Imposto ${metrics.adSpendTaxPercentage}% (R$ ${formatCurrency(metrics.adSpendTax)})`
                     : undefined
                 }
+                alert={
+                  adsHigh ? (
+                    <p className="flex items-center gap-1 text-[11px] font-medium text-warning">
+                      <AlertTriangle className="h-3 w-3" />
+                      Gasto acima de {themePrefs.adsAlertPct}% do faturamento
+                    </p>
+                  ) : undefined
+                }
               />
-              <MetricCard
+              <ThemedMetricCard
                 title="Lucro"
                 value={formatCurrency(metrics.netRevenue)}
                 prefix="R$ "
-                icon={<DollarSign className="h-4 w-4" />}
                 loading={loading}
-                blurValue={isPrivacyHidden}
-                valueColor={metrics.netRevenue > 0 ? '#22c55e' : metrics.netRevenue < 0 ? '#ef4444' : undefined}
+                blurClass={blurClass}
+                valueColor={metrics.netRevenue > 0 ? 'hsl(var(--success))' : metrics.netRevenue < 0 ? 'hsl(var(--destructive))' : undefined}
+                character="nesho"
+                mood={metrics.netRevenue > 0 ? 'feliz' : metrics.netRevenue < 0 ? 'preocupada' : 'normal'}
+                highlight
+                coins={metrics.netRevenue > 0}
+                motion={motion}
+                cheering={cheering}
               />
-              <MetricCard
+              <ThemedMetricCard
                 title="Vendas Aprovadas"
                 value={metrics.salesCount.toString()}
-                icon={<ShoppingCart className="h-4 w-4" />}
                 loading={loading}
-                blurValue={isPrivacyHidden}
+                blurClass={blurClass}
+                character="hoggie"
+                mood={metrics.salesCount > 0 ? 'feliz' : 'normal'}
+                motion={motion}
+                cheering={cheering}
               />
-              <MetricCard
+              <ThemedMetricCard
                 title="ROAS"
                 value={metrics.roas.toFixed(2)}
                 suffix="x"
-                icon={<Target className="h-4 w-4" />}
                 loading={loading}
-                blurValue={isPrivacyHidden}
-                valueColor={metrics.roas > 1 ? '#22c55e' : metrics.roas > 0 && metrics.roas < 1 ? '#ef4444' : undefined}
+                blurClass={blurClass}
+                valueColor={metrics.roas > 1 ? 'hsl(var(--success))' : metrics.roas > 0 && metrics.roas < 1 ? 'hsl(var(--destructive))' : undefined}
+                character="meili"
+                mood={metrics.roas >= 1 ? 'feliz' : metrics.roas > 0 ? 'preocupada' : 'normal'}
+                motion={motion}
               />
-              <MetricCard
+              <ThemedMetricCard
                 title="CPA"
                 value={formatCurrency(metrics.cpa)}
                 prefix="R$ "
-                icon={<DollarSign className="h-4 w-4" />}
                 loading={loading}
-                blurValue={isPrivacyHidden}
+                blurClass={blurClass}
+                character="bam"
+                motion={motion}
               />
             </div>
 

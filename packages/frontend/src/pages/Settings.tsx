@@ -4,6 +4,7 @@ import { DashboardLayout } from '@/components/DashboardLayout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ProfileCard } from '@/components/profile/ProfileCard';
 import { AppearanceCard } from '@/components/settings/AppearanceCard';
+import { ThemePrefsCard } from '@/theme/plimplim/ThemePrefsCard';
 import { UsersCard } from '@/components/settings/UsersCard';
 import { api } from '@/lib/api';
 
@@ -57,7 +58,10 @@ export default function Settings() {
           </TabsContent>
 
           <TabsContent value="appearance">
-            <AppearanceCard />
+            <div className="space-y-6">
+              <AppearanceCard />
+              <ThemePrefsCard />
+            </div>
           </TabsContent>
 
           {isAdmin && (

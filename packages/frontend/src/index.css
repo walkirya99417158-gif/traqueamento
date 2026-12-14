@@ -4,121 +4,141 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Painel de Tracking — Theme tokens (light default, .dark overrides) */
+/* Dash Walkíria — tema "Plim Plim · Magic Rose Gold" (claro padrão, .dark sobrescreve)
+   Paleta: perolado #FFF0F5 · bebê #F9D5E5 · antigo #DDA0B5 · intenso #C76B98
+           dourado #D4AF37 · champanhe #F5E4B8 · pérola #FFF8F5 · rosé escuro #86465D */
 
 @layer base {
   :root {
     color-scheme: light dark;
 
-    /* Marca: vinho #701c42 + dourado #c28b30, fundo com toque rosado */
-    --background: 340 100% 99.2%;
-    --foreground: 333 30% 10%;
+    /* Cores próprias do tema (HSL) */
+    --rose-pearl: 340 100% 97%;
+    --rose-baby: 333 75% 91%;
+    --rose-old: 339 47% 75%;
+    --rose-intense: 331 45% 60%;
+    --rose-dark: 338 31% 40%;
+    --gold: 46 65% 52%;
+    --gold-soft: 43 75% 84%;
+    --pearl: 18 100% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 333 30% 10%;
+    --background: 340 100% 97%;
+    --foreground: 338 38% 22%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 333 30% 10%;
+    --card: 18 100% 98%;
+    --card-foreground: 338 38% 22%;
 
-    --primary: 333 60% 28%;
+    --popover: 18 100% 98%;
+    --popover-foreground: 338 38% 22%;
+
+    --primary: 331 48% 45%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 340 45% 96%;
-    --secondary-foreground: 333 30% 10%;
+    --secondary: 333 75% 93%;
+    --secondary-foreground: 338 38% 22%;
 
-    --muted: 340 45% 96%;
-    --muted-foreground: 333 10% 40%;
+    --muted: 333 75% 93%;
+    --muted-foreground: 338 28% 38%;
 
-    --accent: 41 80% 86%;
-    --accent-foreground: 333 50% 15%;
-    --accent-readable: 37 65% 36%;
+    --accent: 43 75% 86%;
+    --accent-foreground: 338 38% 22%;
+    --accent-readable: 42 70% 32%;
 
-    --destructive: 0 72% 51%;
+    --destructive: 0 72% 46%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 142 71% 36%;
+    --success: 142 71% 30%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 38 92% 50%;
+    --warning: 38 92% 42%;
     --warning-foreground: 0 0% 9%;
 
-    --info: 217 91% 60%;
+    --info: 217 80% 50%;
     --info-foreground: 0 0% 100%;
 
-    --border: 340 25% 90%;
-    --input: 340 45% 96%;
-    --ring: 333 60% 35%;
+    --border: 43 55% 78%;
+    --input: 340 100% 98.5%;
+    --ring: 46 65% 45%;
 
-    --radius: 0.5rem;
+    --radius: 0.875rem;
 
-    --sidebar-background: 340 60% 98%;
-    --sidebar-foreground: 333 10% 40%;
-    --sidebar-primary: 333 60% 28%;
+    --sidebar-background: 340 100% 96%;
+    --sidebar-foreground: 338 28% 38%;
+    --sidebar-primary: 331 48% 45%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 340 45% 94%;
-    --sidebar-accent-foreground: 333 30% 10%;
-    --sidebar-border: 340 25% 90%;
-    --sidebar-ring: 333 60% 35%;
+    --sidebar-accent: 333 75% 92%;
+    --sidebar-accent-foreground: 338 38% 22%;
+    --sidebar-border: 43 55% 80%;
+    --sidebar-ring: 46 65% 45%;
 
-    --glass-overlay: 0 0% 0%;
+    --glass-overlay: 338 38% 22%;
     --glass-overlay-alpha: 0.025;
-    --glass-border: 0 0% 0%;
-    --glass-border-alpha: 0.06;
+    --glass-border: 46 65% 52%;
+    --glass-border-alpha: 0.35;
   }
 
   .dark {
-    /* Escuro minimalista: zinco frio, superfícies em degraus de ~2%, bordas finas */
-    --background: 330 15% 4.5%;
-    --foreground: 30 20% 95%;
+    /* Vinho rosado profundo, cards ameixa, bordas douradas luminosas */
+    --rose-pearl: 335 45% 9%;
+    --rose-baby: 325 28% 16%;
+    --rose-old: 335 30% 45%;
+    --rose-intense: 331 55% 62%;
+    --rose-dark: 340 60% 90%;
+    --gold: 46 75% 60%;
+    --gold-soft: 43 45% 30%;
+    --pearl: 320 30% 11%;
 
-    --card: 330 12% 6.5%;
-    --card-foreground: 30 20% 95%;
+    --background: 335 45% 7%;
+    --foreground: 340 60% 95%;
 
-    --popover: 330 12% 7.5%;
-    --popover-foreground: 30 20% 95%;
+    --card: 320 30% 11%;
+    --card-foreground: 340 60% 95%;
 
-    --primary: 335 58% 52%;
-    --primary-foreground: 0 0% 100%;
+    --popover: 320 30% 12%;
+    --popover-foreground: 340 60% 95%;
 
-    --secondary: 330 10% 11%;
-    --secondary-foreground: 30 20% 95%;
+    --primary: 331 55% 62%;
+    --primary-foreground: 335 45% 7%;
 
-    --muted: 330 10% 11%;
-    --muted-foreground: 330 6% 60%;
+    --secondary: 325 28% 15%;
+    --secondary-foreground: 340 60% 95%;
 
-    --accent: 333 25% 16%;
-    --accent-foreground: 30 20% 95%;
-    --accent-readable: 41 75% 65%;
+    --muted: 325 28% 15%;
+    --muted-foreground: 335 25% 74%;
 
-    --destructive: 0 72% 56%;
-    --destructive-foreground: 0 0% 96%;
+    --accent: 325 28% 18%;
+    --accent-foreground: 340 60% 95%;
+    --accent-readable: 46 75% 62%;
 
-    --success: 152 60% 46%;
-    --success-foreground: 240 6% 4%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 0 0% 98%;
 
-    --warning: 38 92% 55%;
-    --warning-foreground: 240 6% 4%;
+    --success: 152 60% 50%;
+    --success-foreground: 335 45% 7%;
 
-    --info: 217 91% 65%;
-    --info-foreground: 240 6% 4%;
+    --warning: 38 92% 58%;
+    --warning-foreground: 335 45% 7%;
 
-    --border: 330 10% 14%;
-    --input: 330 12% 9%;
-    --ring: 41 75% 65%;
+    --info: 217 91% 68%;
+    --info-foreground: 335 45% 7%;
 
-    --sidebar-background: 330 15% 4.5%;
-    --sidebar-foreground: 330 6% 60%;
-    --sidebar-primary: 41 75% 65%;
-    --sidebar-primary-foreground: 330 15% 4.5%;
-    --sidebar-accent: 333 20% 11%;
-    --sidebar-accent-foreground: 30 20% 95%;
-    --sidebar-border: 330 10% 12%;
-    --sidebar-ring: 41 75% 65%;
+    --border: 44 45% 28%;
+    --input: 325 30% 10%;
+    --ring: 46 75% 62%;
 
-    --glass-overlay: 0 0% 100%;
+    --sidebar-background: 335 45% 6%;
+    --sidebar-foreground: 335 25% 74%;
+    --sidebar-primary: 46 75% 62%;
+    --sidebar-primary-foreground: 335 45% 7%;
+    --sidebar-accent: 325 28% 13%;
+    --sidebar-accent-foreground: 340 60% 95%;
+    --sidebar-border: 44 40% 22%;
+    --sidebar-ring: 46 75% 62%;
+
+    --glass-overlay: 340 60% 95%;
     --glass-overlay-alpha: 0.03;
-    --glass-border: 0 0% 100%;
-    --glass-border-alpha: 0.07;
+    --glass-border: 46 75% 60%;
+    --glass-border-alpha: 0.3;
   }
 }
 
@@ -140,14 +160,40 @@
 }
 
 @layer utilities {
-  /* Superfícies planas: sem blur, gradiente ou sombra — só token e borda de 1px.
-     Os nomes glass-* ficam por compatibilidade com os componentes. */
+  /* Fundo do tema: degradê rosa com iluminação dourada + partículas discretas */
+  .theme-bg {
+    position: relative;
+    isolation: isolate; /* partículas (z -1) ficam acima do fundo e abaixo do conteúdo */
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(ellipse 60% 45% at 85% 0%, hsl(var(--gold) / 0.16), transparent 70%),
+      radial-gradient(ellipse 55% 50% at 0% 100%, hsl(var(--rose-intense) / 0.10), transparent 70%),
+      linear-gradient(160deg, hsl(var(--rose-pearl)) 0%, hsl(var(--rose-baby) / 0.55) 55%, hsl(var(--gold-soft) / 0.35) 100%);
+    background-attachment: fixed;
+  }
+  .theme-bg::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, hsl(var(--gold) / 0.55), transparent 60%),
+      radial-gradient(1px 1px at 32% 72%, hsl(var(--gold) / 0.45), transparent 60%),
+      radial-gradient(1.5px 1.5px at 58% 28%, hsl(var(--gold) / 0.5), transparent 60%),
+      radial-gradient(1px 1px at 76% 64%, hsl(var(--gold) / 0.45), transparent 60%),
+      radial-gradient(2px 2px at 90% 12%, hsl(var(--gold) / 0.5), transparent 60%),
+      radial-gradient(1px 1px at 46% 90%, hsl(var(--gold) / 0.4), transparent 60%),
+      radial-gradient(1.5px 1.5px at 6% 52%, hsl(var(--gold) / 0.45), transparent 60%);
+    animation: themeTwinkle 6s ease-in-out infinite alternate;
+  }
+
+  /* Superfícies: os nomes glass-* ficam por compatibilidade com os componentes. */
   .glass {
     background: hsl(var(--glass-overlay) / var(--glass-overlay-alpha));
     border: 1px solid hsl(var(--glass-border) / var(--glass-border-alpha));
   }
 
-  /* Header — único ponto translúcido: o conteúdo rola por baixo */
   .glass-header {
     background: hsl(var(--background) / 0.8);
     backdrop-filter: blur(12px);
@@ -155,20 +201,76 @@
     border-bottom: 1px solid hsl(var(--border));
   }
 
+  /* Card perolado com borda dourada fina e sombra suave */
   .glass-card {
-    background: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
-    transition: border-color 0.15s ease;
+    background:
+      linear-gradient(150deg, hsl(var(--card)) 0%, hsl(var(--card)) 45%, hsl(var(--rose-baby) / 0.35) 100%);
+    border: 1px solid hsl(var(--gold) / 0.42);
+    box-shadow:
+      0 1px 2px hsl(var(--rose-dark) / 0.05),
+      0 8px 24px -12px hsl(var(--rose-intense) / 0.28),
+      inset 0 1px 0 hsl(0 0% 100% / 0.6);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .glass-card:hover {
-    border-color: hsl(var(--foreground) / 0.14);
+    border-color: hsl(var(--gold) / 0.7);
   }
-  :root:not(.dark) .glass-card {
-    box-shadow: 0 1px 2px hsl(0 0% 0% / 0.04);
+  .dark .glass-card {
+    background:
+      linear-gradient(150deg, hsl(var(--card)) 0%, hsl(var(--card)) 50%, hsl(var(--rose-baby) / 0.6) 100%);
+    box-shadow:
+      0 0 0 1px hsl(var(--gold) / 0.06),
+      0 10px 28px -14px hsl(0 0% 0% / 0.6),
+      inset 0 1px 0 hsl(var(--gold) / 0.12);
+  }
+
+  /* Destaque dourado (card de Lucro) */
+  .card-gold {
+    background:
+      linear-gradient(140deg, hsl(var(--gold-soft) / 0.9) 0%, hsl(var(--card)) 45%, hsl(var(--gold-soft) / 0.55) 100%);
+    border: 1px solid hsl(var(--gold) / 0.85);
+    box-shadow:
+      0 0 0 3px hsl(var(--gold) / 0.12),
+      0 10px 30px -12px hsl(var(--gold) / 0.55),
+      inset 0 1px 0 hsl(0 0% 100% / 0.7);
+  }
+  .dark .card-gold {
+    background:
+      linear-gradient(140deg, hsl(var(--gold-soft) / 0.55) 0%, hsl(var(--card)) 50%, hsl(var(--gold-soft) / 0.35) 100%);
+    box-shadow:
+      0 0 0 3px hsl(var(--gold) / 0.1),
+      0 0 26px -6px hsl(var(--gold) / 0.45),
+      inset 0 1px 0 hsl(var(--gold) / 0.25);
+  }
+  .card-gold:hover {
+    border-color: hsl(var(--gold));
+  }
+
+  /* Brilho suave que atravessa o card de destaque */
+  .gold-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .gold-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 35%, hsl(var(--gold) / 0.18) 50%, transparent 65%);
+    transform: translateX(-100%);
+    animation: goldSheen 5.5s ease-in-out infinite;
+  }
+
+  .text-gold {
+    color: hsl(var(--accent-readable));
+  }
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-soft)) 50%, hsl(var(--gold)) 100%);
   }
 
   .glass-sidebar {
-    background: hsl(var(--sidebar-background));
+    background:
+      linear-gradient(180deg, hsl(var(--sidebar-background)) 0%, hsl(var(--rose-baby) / 0.5) 100%);
     border-right: 1px solid hsl(var(--sidebar-border));
   }
 
@@ -178,8 +280,8 @@
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   .glass-input:focus {
-    border-color: hsl(var(--foreground) / 0.3);
-    box-shadow: 0 0 0 3px hsl(var(--foreground) / 0.06);
+    border-color: hsl(var(--gold) / 0.8);
+    box-shadow: 0 0 0 3px hsl(var(--gold) / 0.15);
   }
 
   .glass-button {
@@ -189,23 +291,48 @@
   }
   .glass-button:hover {
     background: hsl(var(--foreground) / 0.05);
-    border-color: hsl(var(--foreground) / 0.16);
+    border-color: hsl(var(--gold) / 0.6);
   }
 
-  /* Destaque: mesmo card, com um fio de luz no topo */
   .liquid-glass {
     background: hsl(var(--card));
     border: 1px solid hsl(var(--border));
-    box-shadow: inset 0 1px 0 hsl(var(--foreground) / 0.04);
+    box-shadow: inset 0 1px 0 hsl(var(--gold) / 0.12);
   }
 
-  /* Metric number styling */
+  /* Valor grande dos indicadores */
   .metric-number {
     font-size: 32px;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: -0.035em;
     font-variant-numeric: tabular-nums;
-    line-height: 1;
+    line-height: 1.05;
+  }
+  @media (max-width: 640px) {
+    .metric-number {
+      font-size: 30px;
+    }
+  }
+
+  /* Carregamento: brilho dourado */
+  .shimmer-gold {
+    background: linear-gradient(90deg, hsl(var(--gold-soft) / 0.35) 0%, hsl(var(--gold) / 0.28) 50%, hsl(var(--gold-soft) / 0.35) 100%);
+    background-size: 200% 100%;
+    animation: shimmerGold 1.4s linear infinite;
+  }
+
+  /* Mascote: leve flutuação, moedas e estrelas */
+  .mascot-float {
+    animation: mascotFloat 3.6s ease-in-out infinite;
+  }
+  .mascot-cheer {
+    animation: mascotCheer 0.9s ease-in-out 3;
+  }
+  .coin-pop {
+    animation: coinPop 2.4s ease-in-out infinite;
+  }
+  .star-twinkle {
+    animation: starTwinkle 1.6s ease-in-out infinite;
   }
 
   /* Fade in with motion blur animation */
@@ -228,7 +355,7 @@
     opacity: 0;
   }
 
-  /* Scrollbar — themed via foreground token */
+  /* Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -239,13 +366,71 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: hsl(var(--foreground) / 0.1);
+    background: hsl(var(--gold) / 0.35);
     border-radius: 3px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--foreground) / 0.15);
+    background: hsl(var(--gold) / 0.55);
   }
+}
+
+/* Animações desligadas: pela preferência do aparelho ou pela opção do tema */
+@media (prefers-reduced-motion: reduce) {
+  .theme-bg::before,
+  .gold-sheen::after,
+  .shimmer-gold,
+  .mascot-float,
+  .mascot-cheer,
+  .coin-pop,
+  .star-twinkle {
+    animation: none !important;
+  }
+}
+.theme-no-motion .theme-bg::before,
+.theme-no-motion .gold-sheen::after,
+.theme-no-motion .shimmer-gold,
+.theme-no-motion .mascot-float,
+.theme-no-motion .mascot-cheer,
+.theme-no-motion .coin-pop,
+.theme-no-motion .star-twinkle {
+  animation: none !important;
+}
+
+@keyframes themeTwinkle {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+
+@keyframes goldSheen {
+  0%, 60% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes shimmerGold {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes mascotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes mascotCheer {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  30% { transform: translateY(-8px) rotate(-6deg) scale(1.06); }
+  60% { transform: translateY(-3px) rotate(5deg) scale(1.03); }
+}
+
+@keyframes coinPop {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.9; }
+  50% { transform: translateY(-6px) scale(1.12); opacity: 1; }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
 }
 
 @keyframes painelFadeIn {
@@ -272,9 +457,9 @@
 
 @keyframes pulseGlow {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(62, 143, 216, 0);
+    box-shadow: 0 0 0 0 hsl(var(--gold) / 0);
   }
   50% {
-    box-shadow: 0 0 20px 2px rgba(62, 143, 216, 0.1);
+    box-shadow: 0 0 20px 2px hsl(var(--gold) / 0.15);
   }
 }

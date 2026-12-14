@@ -1,0 +1,27 @@
+TEMA PLIM PLIM · MAGIC ROSE GOLD — IMAGENS DOS PERSONAGENS
+=========================================================
+
+Coloque aqui as imagens AUTORIZADAS dos personagens (PNG ou WebP, fundo
+transparente, quadradas, de preferência 256x256 px). Enquanto um arquivo
+não existir, o painel mostra um marcador dourado com o nome do personagem.
+
+Imagem padrão de cada personagem (obrigatória para sair do marcador):
+
+  plimplim.webp   -> Faturamento Bruto (e o mini mascote do cabeçalho)
+  acuarella.webp  -> Gasto com Ads
+  nesho.webp      -> Lucro
+  hoggie.webp     -> Vendas Aprovadas
+  meili.webp      -> ROAS
+  bam.webp        -> CPA
+
+Variações de humor (opcionais — sem elas, usa a imagem padrão):
+
+  <nome>-feliz.webp       ex.: nesho-feliz.webp (lucro positivo)
+  <nome>-preocupada.webp  ex.: acuarella-preocupada.webp (gasto alto),
+                               nesho-preocupada.webp (prejuízo)
+  <nome>-triste.webp      ex.: bam-triste.webp
+
+Pode usar .png no lugar de .webp com o mesmo nome.
+
+Depois de colocar os arquivos: git add, commit e push — a Vercel publica.
+Nomes e papéis dos personagens: src/theme/plimplim/config.ts
