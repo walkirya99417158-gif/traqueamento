@@ -30,3 +30,6 @@ Thumbs.db
 # Supabase CLI (contém credenciais do projeto linkado)
 supabase/.temp/
 supabase/.branches/
+
+.vercel
+.env*
