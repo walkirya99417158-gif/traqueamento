@@ -10,27 +10,28 @@
   :root {
     color-scheme: light dark;
 
-    --background: 0 0% 100%;
-    --foreground: 0 0% 9%;
+    /* Marca: vinho #701c42 + dourado #c28b30, fundo com toque rosado */
+    --background: 340 100% 99.2%;
+    --foreground: 333 30% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
+    --card-foreground: 333 30% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
+    --popover-foreground: 333 30% 10%;
 
-    --primary: 208.4 66.4% 54.5%;
-    --primary-foreground: 0 0% 4%;
+    --primary: 333 60% 28%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 9%;
+    --secondary: 340 45% 96%;
+    --secondary-foreground: 333 30% 10%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 340 45% 96%;
+    --muted-foreground: 333 10% 40%;
 
-    --accent: 208.4 66.4% 54.5%;
-    --accent-foreground: 0 0% 4%;
-    --accent-readable: 208.4 66.4% 32%;
+    --accent: 41 80% 86%;
+    --accent-foreground: 333 50% 15%;
+    --accent-readable: 37 65% 36%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
@@ -44,20 +45,20 @@
     --info: 217 91% 60%;
     --info-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 96%;
-    --ring: 208.4 66.4% 45%;
+    --border: 340 25% 90%;
+    --input: 340 45% 96%;
+    --ring: 333 60% 35%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 0 0% 40%;
-    --sidebar-primary: 208.4 66.4% 54.5%;
-    --sidebar-primary-foreground: 0 0% 4%;
-    --sidebar-accent: 0 0% 94%;
-    --sidebar-accent-foreground: 0 0% 9%;
-    --sidebar-border: 0 0% 90%;
-    --sidebar-ring: 208.4 66.4% 45%;
+    --sidebar-background: 340 60% 98%;
+    --sidebar-foreground: 333 10% 40%;
+    --sidebar-primary: 333 60% 28%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 340 45% 94%;
+    --sidebar-accent-foreground: 333 30% 10%;
+    --sidebar-border: 340 25% 90%;
+    --sidebar-ring: 333 60% 35%;
 
     --glass-overlay: 0 0% 0%;
     --glass-overlay-alpha: 0.025;
@@ -67,27 +68,27 @@
 
   .dark {
     /* Escuro minimalista: zinco frio, superfícies em degraus de ~2%, bordas finas */
-    --background: 240 6% 4%;
-    --foreground: 0 0% 96%;
+    --background: 330 15% 4.5%;
+    --foreground: 30 20% 95%;
 
-    --card: 240 5% 6%;
-    --card-foreground: 0 0% 96%;
+    --card: 330 12% 6.5%;
+    --card-foreground: 30 20% 95%;
 
-    --popover: 240 5% 7%;
-    --popover-foreground: 0 0% 96%;
+    --popover: 330 12% 7.5%;
+    --popover-foreground: 30 20% 95%;
 
-    --primary: 208.4 66.4% 58%;
-    --primary-foreground: 240 6% 4%;
+    --primary: 335 58% 52%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 4% 10%;
-    --secondary-foreground: 0 0% 96%;
+    --secondary: 330 10% 11%;
+    --secondary-foreground: 30 20% 95%;
 
-    --muted: 240 4% 10%;
-    --muted-foreground: 240 4% 58%;
+    --muted: 330 10% 11%;
+    --muted-foreground: 330 6% 60%;
 
-    --accent: 208.4 66.4% 58%;
-    --accent-foreground: 240 6% 4%;
-    --accent-readable: 208.4 70% 66%;
+    --accent: 333 25% 16%;
+    --accent-foreground: 30 20% 95%;
+    --accent-readable: 41 75% 65%;
 
     --destructive: 0 72% 56%;
     --destructive-foreground: 0 0% 96%;
@@ -101,18 +102,18 @@
     --info: 217 91% 65%;
     --info-foreground: 240 6% 4%;
 
-    --border: 240 4% 13%;
-    --input: 240 5% 8%;
-    --ring: 0 0% 96%;
+    --border: 330 10% 14%;
+    --input: 330 12% 9%;
+    --ring: 41 75% 65%;
 
-    --sidebar-background: 240 6% 4%;
-    --sidebar-foreground: 240 4% 58%;
-    --sidebar-primary: 0 0% 96%;
-    --sidebar-primary-foreground: 240 6% 4%;
-    --sidebar-accent: 240 4% 9%;
-    --sidebar-accent-foreground: 0 0% 96%;
-    --sidebar-border: 240 4% 11%;
-    --sidebar-ring: 0 0% 96%;
+    --sidebar-background: 330 15% 4.5%;
+    --sidebar-foreground: 330 6% 60%;
+    --sidebar-primary: 41 75% 65%;
+    --sidebar-primary-foreground: 330 15% 4.5%;
+    --sidebar-accent: 333 20% 11%;
+    --sidebar-accent-foreground: 30 20% 95%;
+    --sidebar-border: 330 10% 12%;
+    --sidebar-ring: 41 75% 65%;
 
     --glass-overlay: 0 0% 100%;
     --glass-overlay-alpha: 0.03;

@@ -144,8 +144,8 @@ function RevenueProgressBar({ value, loading, blurValues }: { value: number; loa
           className="absolute inset-y-0 left-0 rounded-full transition-all duration-700 ease-out"
           style={{
             width: `${progress}%`,
-            background: 'linear-gradient(90deg, rgba(62,143,216,0.3) 0%, #3e8fd8 100%)',
-            boxShadow: '0 0 10px rgba(62,143,216,0.3)',
+            background: 'linear-gradient(90deg, hsl(var(--primary) / 0.3) 0%, hsl(var(--accent-readable)) 100%)',
+            boxShadow: '0 0 10px hsl(var(--accent-readable) / 0.3)',
           }}
         />
       </div>

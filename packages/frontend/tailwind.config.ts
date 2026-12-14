@@ -64,7 +64,7 @@ export default {
           foreground: "hsl(var(--info-foreground))",
         },
         painel: {
-          blue: "#3e8fd8",
+          blue: "hsl(var(--primary) / <alpha-value>)",
           black: "#0a0a0a",
           dark: "#111111",
           gray: {
